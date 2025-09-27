@@ -1,0 +1,113 @@
+:root{
+  /* your colors */
+  --mint:#78B9B5;   /* light mint */
+  --teal:#0F828C;   /* teal */
+  --blue:#065084;   /* deep blue */
+  --indigo:#320A6B; /* indigo */
+
+  --text:#0c1424;
+  --white:#ffffff;
+  --shadow:0 10px 30px rgba(0,0,0,.12);
+  --radius:16px;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  background: linear-gradient(180deg, var(--mint), var(--blue));
+  display:flex; flex-direction:column;
+}
+
+/* Header */
+.app-header{
+  background:var(--indigo); color:var(--white);
+  padding:1rem; text-align:center; box-shadow:var(--shadow);
+}
+
+/* Search bar */
+.search{
+  display:flex; gap:.5rem; justify-content:center; flex-wrap:wrap;
+  margin-top:.5rem;
+}
+.search input, .search select{
+  padding:.65rem .8rem;
+  border:2px solid var(--teal);
+  border-radius:999px;
+  background:#fff;
+  min-width:220px;
+  outline:none;
+}
+.search input:focus, .search select:focus{
+  box-shadow:0 0 0 3px rgba(120,185,181,.28);
+  border-color:var(--blue);
+}
+.search button{
+  background:var(--mint); border:none; color:#07303a;
+  padding:.65rem 1rem; border-radius:999px; cursor:pointer; font-weight:700;
+}
+.search button:hover{ filter:brightness(.95); }
+
+/* Status pill */
+.status{
+  text-align:center; margin:1rem auto 0; padding:.5rem .75rem;
+  background:#fff; border-radius:999px; width:max-content; box-shadow:var(--shadow);
+}
+
+/* RESULTS GRID — smaller cards */
+.grid{
+  width:min(1000px, 94%);
+  margin:1rem auto;
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); /* smaller */
+  gap:.75rem;
+}
+
+.card{
+  background:#fff; border-radius:var(--radius); box-shadow:var(--shadow);
+  overflow:hidden; display:flex; flex-direction:column;
+  max-width:260px;               /* cap card width */
+  margin:0 auto;                 /* center narrower cards */
+}
+
+.thumb{
+  width:100%; aspect-ratio:4/3; object-fit:cover;
+  max-height:170px;              /* cap image height */
+  background:#e7f3f2;            /* soft fallback tint */
+  display:block;
+}
+
+.meta{ padding:.75rem .9rem; display:grid; gap:.4rem; }
+.title{ font-weight:700; line-height:1.2; font-size:.95rem; }
+.center, .date{ font-size:.85rem; opacity:.8; }
+
+/* Card actions */
+.actions{ display:flex; gap:.5rem; margin-top:.25rem; }
+.actions a, .actions button{
+  border:none; background:var(--teal); color:#fff; padding:.4rem .6rem;
+  border-radius:10px; cursor:pointer; text-decoration:none; font-size:.9rem;
+}
+.actions a:hover, .actions button:hover{ filter:brightness(.93); }
+
+/* Pager */
+.pager{
+  display:flex; gap:.75rem; justify-content:center; align-items:center;
+  margin:0 auto 1.25rem; padding:.5rem 1rem;
+}
+.pager button{
+  background:var(--indigo); color:#fff; border:none; padding:.5rem .8rem;
+  border-radius:999px; cursor:pointer;
+}
+.pager button:disabled{ opacity:.5; cursor:not-allowed; }
+
+/* Footer */
+.app-footer{
+  margin-top:auto; text-align:center; padding:.75rem;
+  background:var(--indigo); color:#fff;
+}
+
+/* Accessibility: reduce motion */
+@media (prefers-reduced-motion: reduce){
+  *{scroll-behavior:auto; transition:none !important}
+}

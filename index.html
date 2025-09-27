@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NASA Peach Gallery</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>NASA Blue Gallery</h1>
+    <form id="searchForm" class="search">
+      <input id="q" type="text" placeholder="Search e.g. moon, apollo, nebula…" />
+      <select id="mediaType">
+        <option value="image" selected>Images</option>
+        <option value="video">Videos</option>
+        <option value="audio">Audio</option>
+      </select>
+      <button type="submit">Search</button>
+    </form>
+  </header>
+
+  <main>
+    <div id="status" class="status">Type a query and press Search</div>
+    <section id="results" class="grid"></section>
+    <div class="pager">
+      <button id="prev" disabled>Prev</button>
+      <span id="pageLabel">Page 1</span>
+      <button id="next" disabled>Next</button>
+    </div>
+  </main>
+
+  <footer class="app-footer">Data: NASA Image & Video Library</footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
